@@ -329,12 +329,12 @@ footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font
       </div>
     </div>
     <div class="card scholar reveal" id="scopus-metrics" aria-label="Scopus citation metrics">
-      <div class="scholar-head"><h3><i class="ai ai-scopus" aria-hidden="true"></i>&nbsp; Scopus citation metrics</h3><p class="scholar-meta">Updated 23 Dec 2026 &middot; <a href="https://www.scopus.com/authid/detail.uri?authorId=42961080300" target="_blank" rel="noopener">View profile</a></p></div>
+      <div class="scholar-head"><h3><i class="ai ai-scopus" aria-hidden="true"></i>&nbsp; Scopus citation metrics</h3><p class="scholar-meta">Updated <span data-scopus="updated">23 Dec 2026</span> &middot; <a href="https://www.scopus.com/authid/detail.uri?authorId=42961080300" target="_blank" rel="noopener">View profile</a></p></div>
       <div class="scholar-tiles t4">
-        <div><div class="num">4,282</div><div class="lbl">Total citations</div></div>
-        <div><div class="num">113</div><div class="lbl">Publications</div></div>
-        <div><div class="num">34</div><div class="lbl">h-index</div></div>
-        <div><div class="num">3,849</div><div class="lbl">Cited by (documents)</div></div>
+        <div><div class="num" data-scopus="citations">4,282</div><div class="lbl">Total citations</div></div>
+        <div><div class="num" data-scopus="documents">113</div><div class="lbl">Publications</div></div>
+        <div><div class="num" data-scopus="h_index">34</div><div class="lbl">h-index</div></div>
+        <div><div class="num" data-scopus="cited_by">3,849</div><div class="lbl">Cited by (documents)</div></div>
       </div>
     </div>
     <div class="grid g4" aria-label="Impact highlights">
@@ -694,6 +694,19 @@ footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font
     lb.querySelector('.nx').addEventListener('click',function(){i=(i+1)%set.length;show();});
     lb.addEventListener('click',function(e){if(e.target===lb)close();});
     document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft'&&set.length>1){i=(i-1+set.length)%set.length;show();}else if(e.key==='ArrowRight'&&set.length>1){i=(i+1)%set.length;show();}});
+  })();
+
+  // Scopus metrics: read scopus-stats.json if it is deployed next to this page; otherwise keep the values written in the markup.
+  (function(){
+    function fmt(n){return Number(n).toLocaleString('en-US');}
+    function set(k,v){document.querySelectorAll('[data-scopus="'+k+'"]').forEach(function(e){e.textContent=v;});}
+    function fdate(s){var d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+    function apply(d){
+      ['citations','documents','cited_by'].forEach(function(k){if(typeof d[k]==='number')set(k,fmt(d[k]));});
+      if(typeof d.h_index==='number')set('h_index',d.h_index);
+      if(d.updated)set('updated',fdate(d.updated));
+    }
+    try{ if(location.protocol!=='file:'){ fetch('scopus-stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(apply).catch(function(){}); } }catch(e){}
   })();
 
   // Google Scholar metrics: read scholar-stats.json if it is deployed next to this page; otherwise keep the values written in the markup.
