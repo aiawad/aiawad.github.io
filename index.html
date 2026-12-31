@@ -142,7 +142,8 @@ section.alt{background:var(--bg-alt)}
 .pub-cover{display:block;align-self:start}
 .scholar-tiles .num{font-family:var(--font-ui);font-weight:800;font-size:2.1rem;line-height:1;color:var(--accent-strong);letter-spacing:-.02em}
 .scholar-tiles .lbl{font-family:var(--font-ui);font-weight:700;font-size:.85rem;color:var(--heading);margin-top:.4rem}
-@media (max-width:700px){.scholar-tiles{grid-template-columns:repeat(3,1fr);gap:.6rem}.scholar-tiles .num{font-size:1.6rem}}
+.scholar-tiles.t4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:700px){.scholar-tiles{grid-template-columns:repeat(3,1fr);gap:.6rem}.scholar-tiles .num{font-size:1.6rem}.scholar-tiles.t4{grid-template-columns:repeat(2,1fr);gap:1rem .6rem}}
 .sec-head{margin-bottom:2.4rem;max-width:46rem}
 .sec-head .eyebrow{margin-bottom:.5rem}
 .sec-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.015em;margin-bottom:.6rem}
@@ -325,6 +326,15 @@ footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font
         <div><div class="num" data-scholar="citations">8,534</div><div class="lbl">Total citations</div></div>
         <div><div class="num" data-scholar="h_index">43</div><div class="lbl">h-index</div></div>
         <div><div class="num" data-scholar="i10_index">92</div><div class="lbl">i10-index</div></div>
+      </div>
+    </div>
+    <div class="card scholar reveal" id="scopus-metrics" aria-label="Scopus citation metrics">
+      <div class="scholar-head"><h3><i class="ai ai-scopus" aria-hidden="true"></i>&nbsp; Scopus citation metrics</h3><p class="scholar-meta">Updated 23 Dec 2026 &middot; <a href="https://www.scopus.com/authid/detail.uri?authorId=42961080300" target="_blank" rel="noopener">View profile</a></p></div>
+      <div class="scholar-tiles t4">
+        <div><div class="num">4,282</div><div class="lbl">Total citations</div></div>
+        <div><div class="num">113</div><div class="lbl">Publications</div></div>
+        <div><div class="num">34</div><div class="lbl">h-index</div></div>
+        <div><div class="num">3,849</div><div class="lbl">Cited by (documents)</div></div>
       </div>
     </div>
     <div class="grid g4" aria-label="Impact highlights">
